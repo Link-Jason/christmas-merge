@@ -231,6 +231,31 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   box-shadow: 0 0 16px rgba(245,211,110,.48), inset 0 1px rgba(255,255,255,.65);
 }
 
+/* New: a quick pop on a tile that has just merged. */
+.tile-merged {
+  z-index: 2;
+  animation: merge-pop .34s cubic-bezier(.2, .85, .3, 1.25);
+  box-shadow: 0 0 0 2px rgba(255, 231, 153, .75), 0 0 20px rgba(255, 207, 87, .7);
+}
+
+/* Four tiny gold sparkles appear around the merged tile. */
+.merge-sparkle {
+  position: absolute;
+  z-index: 3;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #fff4bd;
+  box-shadow: 0 0 7px 2px rgba(255, 218, 112, .85);
+  pointer-events: none;
+  animation: sparkle-burst .48s ease-out forwards;
+}
+
+.sparkle-1 { top: 16%; left: 18%; }
+.sparkle-2 { top: 18%; right: 17%; animation-delay: .03s; }
+.sparkle-3 { bottom: 18%; left: 17%; animation-delay: .06s; }
+.sparkle-4 { bottom: 17%; right: 18%; animation-delay: .02s; }
+
 .overlay {
   z-index: 2;
   display: flex;
@@ -264,6 +289,18 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @keyframes tile-arrive {
   from { transform: scale(.88); opacity: .7; }
   to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes merge-pop {
+  0% { transform: scale(.82); }
+  55% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sparkle-burst {
+  0% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  35% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+  100% { opacity: 0; transform: scale(.25) rotate(90deg); }
 }
 
 @media (max-width: 420px) {

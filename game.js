@@ -1,7 +1,7 @@
 /* ==========================================================================
    Jason's Christmas Merge
-   Christmas artwork upgrade. Core 2048 rules remain simple and independent
-   from the SVG artwork so the game is easy to maintain.
+   Christmas artwork + simple merge pop and sparkle effects.
+   Core 2048 rules remain independent from the artwork.
    ========================================================================== */
 
 "use strict";
@@ -20,7 +20,8 @@ const State = {
   board: [],
   score: 0,
   best: 0,
-  gameOver: false
+  gameOver: false,
+  mergedIndexes: []
 };
 
 const Input = {
@@ -117,6 +118,7 @@ function startGame() {
   State.board = emptyBoard();
   State.score = 0;
   State.gameOver = false;
+  State.mergedIndexes = [];
 
   for (let i = 0; i < CONFIG.startTiles; i++) spawnTile();
   render();
@@ -132,6 +134,7 @@ function move(direction) {
 
   State.board = result.board;
   State.score += result.scoreGain;
+  State.mergedIndexes = result.mergedIndexes;
 
   if (State.score > State.best) {
     State.best = State.score;
@@ -157,9 +160,11 @@ function move(direction) {
 function slideBoard(board, direction) {
   const next = emptyBoard();
   let scoreGain = 0;
+  const mergedIndexes = [];
 
   for (let line = 0; line < CONFIG.size; line++) {
     const indexes = [];
+
     for (let offset = 0; offset < CONFIG.size; offset++) {
       indexes.push(indexFor(line, offset, direction));
     }
@@ -167,6 +172,10 @@ function slideBoard(board, direction) {
     const values = indexes.map(index => board[index]);
     const slid = slideLine(values);
     scoreGain += slid.scoreGain;
+
+    slid.mergedOffsets.forEach(offset => {
+      mergedIndexes.push(indexes[offset]);
+    });
 
     indexes.forEach((index, offset) => {
       next[index] = slid.values[offset];
@@ -176,6 +185,7 @@ function slideBoard(board, direction) {
   return {
     board: next,
     scoreGain,
+    mergedIndexes,
     changed: next.some((value, index) => value !== board[index])
   };
 }
@@ -190,11 +200,13 @@ function indexFor(line, offset, direction) {
 function slideLine(values) {
   const compact = values.filter(value => value !== 0);
   const merged = [];
+  const mergedOffsets = [];
   let scoreGain = 0;
 
   for (let i = 0; i < compact.length; i++) {
     if (compact[i] === compact[i + 1]) {
       const doubled = compact[i] * 2;
+      mergedOffsets.push(merged.length);
       merged.push(doubled);
       scoreGain += doubled;
       i++;
@@ -204,7 +216,7 @@ function slideLine(values) {
   }
 
   while (merged.length < CONFIG.size) merged.push(0);
-  return { values: merged, scoreGain };
+  return { values: merged, scoreGain, mergedOffsets };
 }
 
 function isGameOver(board) {
@@ -237,54 +249,61 @@ function saveBest() {
   }
 }
 
-/* SVG CHRISTMAS TILE ART */
+/* SIMPLE INLINE SVG CHRISTMAS ART */
 function tileArtwork(value, index) {
   const id = "tile" + index;
-  const label = value >= 2048 ? "North Star" : ({
-    2: "Candy Cane", 4: "Gingerbread Man", 8: "Christmas Bauble",
-    16: "Christmas Stocking", 32: "Wrapped Present", 64: "Snowman",
-    128: "Toy Train", 256: "Reindeer", 512: "Nutcracker", 1024: "Santa Claus"
-  }[value] || "Christmas Treasure");
-
+  const labels = {
+    2: "Candy Cane",
+    4: "Gingerbread Man",
+    8: "Christmas Bauble",
+    16: "Christmas Stocking",
+    32: "Wrapped Present",
+    64: "Snowman",
+    128: "Toy Train",
+    256: "Reindeer",
+    512: "Nutcracker",
+    1024: "Santa Claus",
+    2048: "North Star"
+  };
   let art = "";
 
   switch (value) {
     case 2:
-      art = `<path d="M37 78V31a16 16 0 0 1 32 0v8" fill="none" stroke="#fff8e9" stroke-width="17" stroke-linecap="round"/><path d="M37 78V31a16 16 0 0 1 32 0v8" fill="none" stroke="#c92f3b" stroke-width="17" stroke-linecap="round" stroke-dasharray="14 14"/><path d="M31 77h12" stroke="#c92f3b" stroke-width="5" stroke-linecap="round"/>`;
+      art = `<path d="M37 78V31a16 16 0 0 1 32 0v8" fill="none" stroke="#fff8e9" stroke-width="18" stroke-linecap="round"/><path d="M37 78V31a16 16 0 0 1 32 0v8" fill="none" stroke="#c92f3b" stroke-width="18" stroke-linecap="round" stroke-dasharray="14 14"/>`;
       break;
     case 4:
-      art = `<circle cx="50" cy="27" r="18" fill="#b96c3e"/><rect x="31" y="41" width="38" height="36" rx="13" fill="#b96c3e"/><circle cx="43" cy="26" r="2.5" fill="#38251c"/><circle cx="57" cy="26" r="2.5" fill="#38251c"/><path d="M44 34q6 6 12 0" fill="none" stroke="#fff0d6" stroke-width="2.5" stroke-linecap="round"/><path d="M36 48l-8 12m36-12 8 12M39 76l-4 8m26-8 4 8" stroke="#b96c3e" stroke-width="8" stroke-linecap="round"/><path d="M39 52h22" stroke="#f8e3b5" stroke-width="4" stroke-linecap="round"/>`;
+      art = `<circle cx="50" cy="27" r="18" fill="#b96c3e"/><rect x="31" y="41" width="38" height="36" rx="13" fill="#b96c3e"/><circle cx="43" cy="26" r="2.5" fill="#38251c"/><circle cx="57" cy="26" r="2.5" fill="#38251c"/><path d="M44 34q6 6 12 0" fill="none" stroke="#fff0d6" stroke-width="2.5"/><path d="M36 48l-8 12m36-12 8 12M39 76l-4 8m26-8 4 8" stroke="#b96c3e" stroke-width="8" stroke-linecap="round"/>`;
       break;
     case 8:
-      art = `<path d="M43 17h14v10H43z" fill="#e5b84f"/><path d="M50 27v7" stroke="#e5b84f" stroke-width="5"/><circle cx="50" cy="55" r="29" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M32 40q10-14 25-8" fill="none" stroke="#ffb0a7" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="47" rx="5" ry="9" fill="#fff" opacity=".35"/>`;
+      art = `<path d="M43 17h14v10H43z" fill="#e5b84f"/><circle cx="50" cy="55" r="29" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M32 40q10-14 25-8" fill="none" stroke="#ffb0a7" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="47" rx="5" ry="9" fill="#fff" opacity=".35"/>`;
       break;
     case 16:
-      art = `<path d="M28 22h42l-5 25q-2 9 8 16l-8 18H28l-8-18q10-7 8-16z" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M28 22h42l-3 15H31z" fill="#f7eee0"/><path d="M36 50q14 10 27 0" fill="none" stroke="#e7b94f" stroke-width="5"/><path d="M49 49v15m0-15-8-5m8 5 8-5" stroke="#e7b94f" stroke-width="3" stroke-linecap="round"/>`;
+      art = `<path d="M28 22h42l-5 25q-2 9 8 16l-8 18H28l-8-18q10-7 8-16z" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M28 22h42l-3 15H31z" fill="#f7eee0"/><path d="M36 50q14 10 27 0" fill="none" stroke="#e7b94f" stroke-width="5"/>`;
       break;
     case 32:
       art = `<rect x="19" y="36" width="62" height="44" rx="6" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M44 36h12v44H44z" fill="#e8bd54"/><path d="M19 48h62V35H19z" fill="#e8bd54"/><path d="M50 35c-20-18-27 4-6 7m6-7c20-18 27 4 6 7" fill="none" stroke="#f4d57c" stroke-width="6" stroke-linecap="round"/>`;
       break;
     case 64:
-      art = `<circle cx="50" cy="31" r="19" fill="#fff8e9" stroke="#c8d8dc" stroke-width="2"/><circle cx="50" cy="65" r="25" fill="#fff8e9" stroke="#c8d8dc" stroke-width="2"/><circle cx="43" cy="29" r="2.5" fill="#273c3a"/><circle cx="57" cy="29" r="2.5" fill="#273c3a"/><path d="M50 34l13 4-13 4z" fill="#e58b32"/><path d="M36 54h28" stroke="#c92f3b" stroke-width="7"/><circle cx="50" cy="65" r="2.5" fill="#c5a35b"/><circle cx="50" cy="77" r="2.5" fill="#c5a35b"/><path d="M33 15l-6-9m40 9 6-9" stroke="#70452d" stroke-width="4" stroke-linecap="round"/>`;
+      art = `<circle cx="50" cy="31" r="19" fill="#fff8e9" stroke="#c8d8dc" stroke-width="2"/><circle cx="50" cy="65" r="25" fill="#fff8e9" stroke="#c8d8dc" stroke-width="2"/><circle cx="43" cy="29" r="2.5" fill="#273c3a"/><circle cx="57" cy="29" r="2.5" fill="#273c3a"/><path d="M50 34l13 4-13 4z" fill="#e58b32"/><path d="M36 54h28" stroke="#c92f3b" stroke-width="7"/>`;
       break;
     case 128:
-      art = `<rect x="19" y="47" width="62" height="27" rx="5" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><rect x="28" y="30" width="38" height="20" rx="4" fill="#1e6247" stroke="#154632" stroke-width="3"/><rect x="33" y="35" width="11" height="10" rx="2" fill="#d9eef0"/><rect x="48" y="35" width="11" height="10" rx="2" fill="#d9eef0"/><path d="M18 77h66" stroke="#e8bd54" stroke-width="5" stroke-linecap="round"/><circle cx="33" cy="77" r="7" fill="#263b35" stroke="#e8bd54" stroke-width="3"/><circle cx="68" cy="77" r="7" fill="#263b35" stroke="#e8bd54" stroke-width="3"/><path d="M68 29V17h9" fill="none" stroke="#d7e8e7" stroke-width="5"/>`;
+      art = `<rect x="19" y="47" width="62" height="27" rx="5" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><rect x="28" y="30" width="38" height="20" rx="4" fill="#1e6247" stroke="#154632" stroke-width="3"/><rect x="33" y="35" width="11" height="10" rx="2" fill="#d9eef0"/><rect x="48" y="35" width="11" height="10" rx="2" fill="#d9eef0"/><path d="M18 77h66" stroke="#e8bd54" stroke-width="5" stroke-linecap="round"/><circle cx="33" cy="77" r="7" fill="#263b35" stroke="#e8bd54" stroke-width="3"/><circle cx="68" cy="77" r="7" fill="#263b35" stroke="#e8bd54" stroke-width="3"/>`;
       break;
     case 256:
-      art = `<path d="M32 41Q14 31 18 12q14 2 19 23M68 41Q86 31 82 12Q68 14 63 35" fill="#a96c43" stroke="#75452f" stroke-width="4"/><path d="M27 44q23-19 46 0v26q-5 13-23 13T27 70z" fill="#a96c43"/><ellipse cx="50" cy="59" rx="17" ry="13" fill="#e9c79c"/><circle cx="43" cy="46" r="3" fill="#241f1a"/><circle cx="57" cy="46" r="3" fill="#241f1a"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#c92f3b"/><path d="M37 77v8m26-8v8" stroke="#75452f" stroke-width="6" stroke-linecap="round"/><path d="M24 24l-8-5m60 5 8-5" stroke="#e8bd54" stroke-width="4"/>`;
+      art = `<path d="M32 41Q14 31 18 12q14 2 19 23M68 41Q86 31 82 12Q68 14 63 35" fill="#a96c43" stroke="#75452f" stroke-width="4"/><path d="M27 44q23-19 46 0v26q-5 13-23 13T27 70z" fill="#a96c43"/><ellipse cx="50" cy="59" rx="17" ry="13" fill="#e9c79c"/><circle cx="43" cy="46" r="3" fill="#241f1a"/><circle cx="57" cy="46" r="3" fill="#241f1a"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#c92f3b"/>`;
       break;
     case 512:
-      art = `<path d="M29 27h42v12H29z" fill="#e8bd54"/><path d="M35 39h30v42H35z" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M50 39v42" stroke="#e8bd54" stroke-width="5"/><path d="M29 27l5-13h32l5 13" fill="#1e6247" stroke="#154632" stroke-width="3"/><circle cx="50" cy="52" r="9" fill="#f2d6a2"/><circle cx="47" cy="51" r="1.8" fill="#35251d"/><circle cx="53" cy="51" r="1.8" fill="#35251d"/><path d="M43 62h14" stroke="#e8bd54" stroke-width="4"/><path d="M28 81h44" stroke="#e8bd54" stroke-width="6" stroke-linecap="round"/>`;
+      art = `<path d="M29 27h42v12H29z" fill="#e8bd54"/><path d="M35 39h30v42H35z" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M50 39v42" stroke="#e8bd54" stroke-width="5"/><path d="M29 27l5-13h32l5 13" fill="#1e6247" stroke="#154632" stroke-width="3"/><circle cx="50" cy="52" r="9" fill="#f2d6a2"/><circle cx="47" cy="51" r="1.8" fill="#35251d"/><circle cx="53" cy="51" r="1.8" fill="#35251d"/>`;
       break;
     case 1024:
-      art = `<circle cx="50" cy="55" r="30" fill="#f1d8b7"/><path d="M21 49q-8-37 29-37t29 37q-11-12-29-12T21 49" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M20 49q30-11 60 0v8H20z" fill="#fff8e9"/><circle cx="50" cy="57" r="3" fill="#34251e"/><path d="M38 68q12 10 24 0" fill="none" stroke="#8f1e2b" stroke-width="3" stroke-linecap="round"/><path d="M35 79q15 9 30 0" stroke="#fff8e9" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="12" r="5" fill="#e8bd54"/>`;
+      art = `<circle cx="50" cy="55" r="30" fill="#f1d8b7"/><path d="M21 49q-8-37 29-37t29 37q-11-12-29-12T21 49" fill="#c92f3b" stroke="#8f1e2b" stroke-width="3"/><path d="M20 49q30-11 60 0v8H20z" fill="#fff8e9"/><circle cx="50" cy="57" r="3" fill="#34251e"/><path d="M38 68q12 10 24 0" fill="none" stroke="#8f1e2b" stroke-width="3"/>`;
       break;
     default:
       art = `<path d="M50 7l10 27 28 2-22 18 7 28-23-15-23 15 7-28L12 36l28-2z" fill="#f5d36e" stroke="#c18d2e" stroke-width="3"/><path d="M50 20l5 20 19 2-15 12 5 19-14-11-14 11 5-19-15-12 19-2z" fill="#fff2b7"/><circle cx="50" cy="49" r="5" fill="#fff"/>`;
   }
 
   return `
-    <svg class="tile-art" viewBox="0 0 100 100" role="img" aria-label="${label}">
+    <svg class="tile-art" viewBox="0 0 100 100" role="img" aria-label="${labels[value] || "Christmas Treasure"}">
       <defs>
         <radialGradient id="${id}shine" cx="30%" cy="20%" r="80%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity=".42"/>
@@ -343,10 +362,22 @@ function render() {
     tile.style.gridColumn = String(col + 1);
     tile.setAttribute("aria-label", "Tile value " + value);
     tile.innerHTML = tileArtwork(value, index);
+
+    if (State.mergedIndexes.includes(index)) {
+      tile.classList.add("tile-merged");
+      for (let sparkle = 1; sparkle <= 4; sparkle++) {
+        const particle = document.createElement("span");
+        particle.className = "merge-sparkle sparkle-" + sparkle;
+        particle.setAttribute("aria-hidden", "true");
+        tile.appendChild(particle);
+      }
+    }
+
     ui.tiles.appendChild(tile);
   });
 
   ui.overlay.hidden = !State.gameOver;
+  State.mergedIndexes = [];
 }
 
 /* INITIALISATION */
