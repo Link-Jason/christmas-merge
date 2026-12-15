@@ -1,33 +1,39 @@
-/* Temporary clean theme. Colours live here so a later Christmas
-   pass can restyle the page without touching game.js.
-   Tile values are targeted with .tile[data-value="2"] and .tile-2. */
+/* ==========================================================================
+   Jason's Christmas Merge — festive visual theme
+   No external fonts, images, libraries or assets required.
+   ========================================================================== */
 
 :root {
-  --page: #faf8ef;
-  --text: #776e65;
-  --board: #bbada0;
-  --cell: rgba(238, 228, 218, 0.35);
-  --button: #8f7a66;
-  --button-text: #f9f6f2;
-  --light-tile: #776e65;
-  --bright-tile: #f9f6f2;
-  --gap: 12px;
+  color-scheme: dark;
+  --page: #0b281e;
+  --page-deep: #071d16;
+  --text: #fff7e8;
+  --muted: #c9d8cc;
+  --board: #174b38;
+  --cell: rgba(245, 239, 224, 0.12);
+  --gold: #e8bd54;
+  --red: #c92f3b;
+  --cream: #f5efe0;
+  --gap: 11px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
-  background: var(--page);
+  min-height: 100%;
+  background: var(--page-deep);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--page);
   color: var(--text);
   font-family: "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 105, 69, .55), transparent 58%),
+    radial-gradient(circle at 8% 18%, rgba(232, 189, 84, .09) 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 33%, rgba(255, 255, 255, .10) 0 2px, transparent 3px),
+    linear-gradient(160deg, #103a2b 0%, var(--page) 58%, var(--page-deep) 100%);
   padding:
     env(safe-area-inset-top)
     env(safe-area-inset-right)
@@ -37,14 +43,28 @@ body {
 
 .app {
   width: min(480px, calc(100vw - 2rem));
-  margin: 1.25rem auto 2rem;
+  margin: 1.4rem auto 2rem;
 }
 
 h1 {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.55rem, 5vw, 2.15rem);
-  line-height: 1.15;
-  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--cream);
+  text-align: center;
+  font-size: clamp(1.7rem, 5.5vw, 2.45rem);
+  line-height: 1.12;
+  font-weight: 850;
+  letter-spacing: -.035em;
+  text-shadow: 0 3px 0 rgba(0,0,0,.18), 0 0 22px rgba(232,189,84,.18);
+}
+
+h1::after {
+  content: "✦  MERRY MERGING  ✦";
+  display: block;
+  margin-top: .5rem;
+  color: var(--gold);
+  font-size: .62rem;
+  letter-spacing: .24em;
+  font-weight: 800;
 }
 
 .toolbar {
@@ -52,66 +72,62 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: .75rem;
   margin-bottom: 1rem;
 }
 
-.scores {
-  display: flex;
-  gap: 0.5rem;
-}
+.scores { display: flex; gap: .55rem; }
 
 .score-box {
-  min-width: 5.4rem;
-  padding: 0.35rem 0.75rem 0.45rem;
-  border-radius: 6px;
-  background: var(--board);
-  color: var(--bright-tile);
+  min-width: 5.6rem;
+  padding: .45rem .8rem .55rem;
+  border: 1px solid rgba(232,189,84,.36);
+  border-radius: 12px;
+  background: linear-gradient(155deg, #1d5a41, #123b2c);
+  color: var(--cream);
   text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.08);
 }
 
 .score-label {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  color: #e8c976;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .score-value {
   display: block;
-  margin-top: 0.1rem;
+  margin-top: .12rem;
   font-size: 1.35rem;
   font-variant-numeric: tabular-nums;
 }
 
 button {
   min-height: 44px;
-  padding: 0.65rem 1rem;
-  border: none;
-  border-radius: 6px;
-  background: var(--button);
-  color: var(--button-text);
+  padding: .7rem 1.05rem;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #dc4650, #ad2634);
+  color: #fff8eb;
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #741d29, 0 7px 15px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.2);
   cursor: pointer;
   touch-action: manipulation;
+  transition: transform .12s ease, filter .12s ease;
 }
 
-button:hover {
-  filter: brightness(1.08);
-}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #741d29, 0 4px 10px rgba(0,0,0,.2); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-button:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
-}
-
-/* Square playfield. The padding-bottom keeps the board square
-   without depending on aspect-ratio plus padding. */
 .board-wrap {
   position: relative;
   width: 100%;
+  filter: drop-shadow(0 16px 22px rgba(0,0,0,.28));
 }
 
 .board-wrap::before {
@@ -120,27 +136,24 @@ button:focus-visible {
   padding-bottom: 100%;
 }
 
-.board,
-.overlay {
+.board, .overlay {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
+  border-radius: 17px;
 }
 
 .board {
-  background: var(--board);
-  box-shadow: 0 8px 24px rgba(119, 110, 101, 0.18);
+  overflow: hidden;
+  border: 2px solid rgba(232,189,84,.65);
+  background: linear-gradient(145deg, #1b6045, #103d2d);
+  box-shadow: inset 0 2px 12px rgba(255,255,255,.08), inset 0 -8px 18px rgba(0,0,0,.12);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 
-/* Two identical grids so tiles sit on the cells. Tiles are not
-   children of the cell grid: extra grid items would push cells
-   onto new rows. Keep the template, gap and padding in step. */
-.cells,
-.tiles {
+.cells, .tiles {
   position: absolute;
   inset: 0;
   display: grid;
@@ -150,59 +163,73 @@ button:focus-visible {
   padding: var(--gap);
 }
 
-.tiles {
-  z-index: 1;
-}
+.tiles { z-index: 1; }
 
-.board,
-.board * {
+.board, .board * {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.cell,
-.tile {
-  border-radius: 4px;
+.cell, .tile {
+  border-radius: 11px;
   min-width: 0;
   min-height: 0;
 }
 
 .cell {
-  background: var(--cell);
+  background: rgba(4, 28, 20, .28);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.12);
 }
 
 .tile {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
   overflow: hidden;
-  font-weight: 700;
-  line-height: 1;
-  font-size: clamp(1.35rem, 6.2vw, 2rem);
-  background: #3c3a32;
-  color: var(--bright-tile);
+  border: 1px solid rgba(255,255,255,.2);
+  background: linear-gradient(145deg, #2d7554, #194a37);
+  box-shadow: 0 4px 8px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.22);
+  animation: tile-arrive .16s ease-out;
 }
 
-.tile[data-digits="3"] { font-size: clamp(1.15rem, 5.2vw, 1.65rem); }
-.tile[data-digits="4"] { font-size: clamp(0.95rem, 4.2vw, 1.3rem); }
-.tile[data-digits="5"],
-.tile[data-digits="6"],
-.tile[data-digits="7"] { font-size: clamp(0.75rem, 3.2vw, 1rem); }
+.tile-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.12));
+}
 
-.tile-2 { background: #eee4da; color: var(--light-tile); }
-.tile-4 { background: #ede0c8; color: var(--light-tile); }
-.tile-8 { background: #f2b179; }
-.tile-16 { background: #f59563; }
-.tile-32 { background: #f67c5f; }
-.tile-64 { background: #f65e3b; }
-.tile-128 { background: #edcf72; }
-.tile-256 { background: #edcc61; }
-.tile-512 { background: #edc850; }
-.tile-1024 { background: #edc53f; }
-.tile-2048 { background: #edc22e; }
-.tile-super { background: #3c3a32; }
+.tile-value {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  min-width: 20px;
+  padding: 2px 5px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 7px;
+  background: rgba(7,29,22,.76);
+  color: #fff8e8;
+  font-size: clamp(.52rem, 2vw, .7rem);
+  line-height: 1.15;
+  font-weight: 850;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+.tile-2, .tile-4 { background: linear-gradient(145deg, #f8f0df, #d9e7dd); }
+.tile-8, .tile-16, .tile-32 { background: linear-gradient(145deg, #f7e9d1, #e6cfa9); }
+.tile-64, .tile-128, .tile-256 { background: linear-gradient(145deg, #dceff0, #a9c9c7); }
+.tile-512, .tile-1024 { background: linear-gradient(145deg, #f2dfad, #c99e4a); }
+.tile-2048, .tile-super {
+  background: radial-gradient(circle at 50% 42%, #fff3b7, #e8bd54 48%, #9a6a22 100%);
+  border-color: #fff0ae;
+  box-shadow: 0 0 16px rgba(245,211,110,.48), inset 0 1px rgba(255,255,255,.65);
+}
 
 .overlay {
   z-index: 2;
@@ -211,32 +238,47 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background: rgba(250, 248, 239, 0.9);
+  padding: 1rem;
+  border: 2px solid rgba(232,189,84,.72);
+  background: rgba(7, 29, 22, .9);
   text-align: center;
+  backdrop-filter: blur(5px);
 }
 
-.overlay[hidden] {
-  display: none;
-}
+.overlay[hidden] { display: none; }
 
 .overlay h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  color: #f5d77f;
+  font-size: clamp(1.8rem, 8vw, 2.5rem);
+  text-shadow: 0 2px 10px rgba(232,189,84,.22);
 }
 
 .hint {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
+  color: var(--muted);
   text-align: center;
-  font-size: 0.92rem;
+  font-size: .9rem;
+}
+
+@keyframes tile-arrive {
+  from { transform: scale(.88); opacity: .7; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 @media (max-width: 420px) {
-  :root {
-    --gap: 8px;
-  }
-
+  :root { --gap: 8px; }
   .app {
     width: min(480px, calc(100vw - 1.25rem));
-    margin-top: 0.85rem;
+    margin-top: .9rem;
+  }
+  .toolbar { gap: .65rem; }
+  .score-box { min-width: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
