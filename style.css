@@ -1,0 +1,242 @@
+/* Temporary clean theme. Colours live here so a later Christmas
+   pass can restyle the page without touching game.js.
+   Tile values are targeted with .tile[data-value="2"] and .tile-2. */
+
+:root {
+  --page: #faf8ef;
+  --text: #776e65;
+  --board: #bbada0;
+  --cell: rgba(238, 228, 218, 0.35);
+  --button: #8f7a66;
+  --button-text: #f9f6f2;
+  --light-tile: #776e65;
+  --bright-tile: #f9f6f2;
+  --gap: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.app {
+  width: min(480px, calc(100vw - 2rem));
+  margin: 1.25rem auto 2rem;
+}
+
+h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.scores {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.score-box {
+  min-width: 5.4rem;
+  padding: 0.35rem 0.75rem 0.45rem;
+  border-radius: 6px;
+  background: var(--board);
+  color: var(--bright-tile);
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.score-value {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Square playfield. The padding-bottom keeps the board square
+   without depending on aspect-ratio plus padding. */
+.board-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.board-wrap::before {
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+
+.board,
+.overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.board {
+  background: var(--board);
+  box-shadow: 0 8px 24px rgba(119, 110, 101, 0.18);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Two identical grids so tiles sit on the cells. Tiles are not
+   children of the cell grid: extra grid items would push cells
+   onto new rows. Keep the template, gap and padding in step. */
+.cells,
+.tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+.tiles {
+  z-index: 1;
+}
+
+.board,
+.board * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cell,
+.tile {
+  border-radius: 4px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cell {
+  background: var(--cell);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1;
+  font-size: clamp(1.35rem, 6.2vw, 2rem);
+  background: #3c3a32;
+  color: var(--bright-tile);
+}
+
+.tile[data-digits="3"] { font-size: clamp(1.15rem, 5.2vw, 1.65rem); }
+.tile[data-digits="4"] { font-size: clamp(0.95rem, 4.2vw, 1.3rem); }
+.tile[data-digits="5"],
+.tile[data-digits="6"],
+.tile[data-digits="7"] { font-size: clamp(0.75rem, 3.2vw, 1rem); }
+
+.tile-2 { background: #eee4da; color: var(--light-tile); }
+.tile-4 { background: #ede0c8; color: var(--light-tile); }
+.tile-8 { background: #f2b179; }
+.tile-16 { background: #f59563; }
+.tile-32 { background: #f67c5f; }
+.tile-64 { background: #f65e3b; }
+.tile-128 { background: #edcf72; }
+.tile-256 { background: #edcc61; }
+.tile-512 { background: #edc850; }
+.tile-1024 { background: #edc53f; }
+.tile-2048 { background: #edc22e; }
+.tile-super { background: #3c3a32; }
+
+.overlay {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(250, 248, 239, 0.9);
+  text-align: center;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
+
+.hint {
+  margin: 0.85rem 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 420px) {
+  :root {
+    --gap: 8px;
+  }
+
+  .app {
+    width: min(480px, calc(100vw - 1.25rem));
+    margin-top: 0.85rem;
+  }
+}
