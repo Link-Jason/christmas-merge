@@ -319,3 +319,15 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Prevent unwanted page bounce during game swipes */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+.board,
+.board-wrap {
+  overscroll-behavior: none;
+  touch-action: none;
+}
