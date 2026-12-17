@@ -25,11 +25,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 5% 6%;
+      gap: 8px;
+      padding: 4% 4%;
       box-sizing: border-box;
       background: transparent;
-      overflow: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       touch-action: none;
       overscroll-behavior: contain;
     }
@@ -39,8 +40,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 60%;
-      max-width: 240px;
+      width: 52%;
+      max-width: 200px;
+      flex-shrink: 0;
     }
 
     .instructions-arrow {
@@ -67,7 +69,7 @@
       margin: 0;
       color: #fffdf7;
       font-family: Georgia, serif;
-      font-size: clamp(14.5px, 4.1vw, 19px);
+      font-size: clamp(13.5px, 3.8vw, 18px);
       font-weight: bold;
       letter-spacing: 0.5px;
       text-align: center;
@@ -82,33 +84,34 @@
       pointer-events: none;
     }
 
-   .instructions-explanation {
-  margin: 0 auto;
-  padding: 12px 14px;
-  width: 96%;
-  box-sizing: border-box;
-  border: 1px solid rgba(245, 211, 125, 0.65);
-  border-radius: 10px;
-  background: rgba(8, 29, 20, 0.94);
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: clamp(16px, 4.5vw, 18px);
-  line-height: 1.45;
-  text-align: center;
-  font-weight: bold;
-  text-shadow: 0 1px 2px #000000;
-  pointer-events: none;
-}
+    .instructions-explanation {
+      margin: 0 auto;
+      padding: 7px 10px;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid rgba(245, 211, 125, 0.65);
+      border-radius: 10px;
+      background: rgba(8, 29, 20, 0.94);
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: clamp(13.5px, 3.6vw, 16px);
+      line-height: 1.25;
+      text-align: center;
+      font-weight: bold;
+      text-shadow: 0 1px 2px #000000;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
 
     .instructions-start {
       margin-top: 2px;
-      padding: 9px 27px;
+      padding: 8px 24px;
       border: 2px solid #f5d37d;
       border-radius: 12px;
       background: #b92f39;
       color: #fff8e9;
       font-family: Georgia, serif;
-      font-size: clamp(13.5px, 3.8vw, 17px);
+      font-size: clamp(13px, 3.6vw, 16.5px);
       font-weight: bold;
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -116,6 +119,7 @@
       cursor: pointer;
       touch-action: manipulation;
       z-index: 2;
+      flex-shrink: 0;
     }
 
     .instructions-start:active {
