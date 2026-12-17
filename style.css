@@ -264,8 +264,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: safe center;
-    gap: .4rem;
-    padding: .55rem .75rem calc(.55rem + env(safe-area-inset-bottom));
+    gap: .35rem;
+    padding: .45rem .6rem calc(.45rem + env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     border: 2px solid rgba(232,189,84,.72);
@@ -274,16 +274,18 @@
     backdrop-filter: blur(5px);
   }
   
-  .overlay p,
-  .overlay ul,
-  .overlay ol {
+  .overlay > *:not(button):not(h2) {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding-top: .35rem;
-    padding-bottom: .35rem;
-    line-height: 1.12;
-    font-size: clamp(.68rem, 2.3vw, .86rem);
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    line-height: 1.1;
+    font-size: clamp(.66rem, 2.2vw, .84rem);
+  }
+  
+  .overlay > button {
+    align-self: center;
   }
   
   .overlay[hidden] { display: none; }
@@ -361,4 +363,4 @@
     overscroll-behavior: none;
     touch-action: none;
   }
-
+  
