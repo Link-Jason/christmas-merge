@@ -44,11 +44,11 @@
   
   .app {
     width: min(480px, calc(100vw - 2rem));
-    margin: 1.4rem auto 2rem;
+    margin: 1rem auto 1.5rem;
   }
   
   h1 {
-    margin: 0 0 1rem;
+    margin: 0 0 .85rem;
     color: var(--cream);
     text-align: center;
     font-size: clamp(1.7rem, 5.5vw, 2.45rem);
@@ -61,7 +61,7 @@
   h1::after {
     content: "✦  MERRY MERGING  ✦";
     display: block;
-    margin-top: .5rem;
+    margin-top: .45rem;
     color: var(--gold);
     font-size: .62rem;
     letter-spacing: .24em;
@@ -73,8 +73,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
-    margin-bottom: 1rem;
+    gap: .65rem;
+    margin-bottom: .85rem;
   }
   
   .scores { display: flex; gap: .55rem; }
@@ -108,7 +108,7 @@
   
   button {
     min-height: 44px;
-    padding: .7rem 1.05rem;
+    padding: .65rem 1rem;
     border: 1px solid rgba(255,255,255,.2);
     border-radius: 10px;
     background: linear-gradient(180deg, #dc4650, #ad2634);
@@ -127,7 +127,7 @@
   
   .board-wrap {
     position: relative;
-    width: min(100%, calc(100dvh - 14.5rem));
+    width: 100%;
     margin: 0 auto;
     filter: drop-shadow(0 16px 22px rgba(0,0,0,.28));
   }
@@ -264,8 +264,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: safe center;
-    gap: .5rem;
-    padding: .8rem .55rem calc(.8rem + env(safe-area-inset-bottom));
+    gap: .55rem;
+    padding: .85rem .9rem calc(.85rem + env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     border: 2px solid rgba(232,189,84,.72);
@@ -277,11 +277,10 @@
   .overlay p,
   .overlay ul,
   .overlay ol {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    line-height: 1.2;
-    font-size: clamp(.76rem, 2.75vw, .92rem);
+    max-width: min(26rem, 96%);
+    margin: 0 auto;
+    line-height: 1.25;
+    font-size: clamp(.82rem, 3vw, .95rem);
   }
   
   .overlay[hidden] { display: none; }
@@ -294,7 +293,7 @@
   }
   
   .hint {
-    margin: 1rem 0 0;
+    margin: .85rem 0 0;
     color: var(--muted);
     text-align: center;
     font-size: .9rem;
@@ -322,9 +321,6 @@
     .app {
       width: min(480px, calc(100vw - 1.25rem));
       margin: .75rem auto 1rem;
-    }
-    .board-wrap {
-      width: min(100%, calc(100dvh - 12.5rem));
     }
     .toolbar { gap: .65rem; }
     .score-box { min-width: 5rem; }
