@@ -264,8 +264,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: safe center;
-    gap: .55rem;
-    padding: .85rem .9rem calc(.85rem + env(safe-area-inset-bottom));
+    gap: .5rem;
+    padding: .8rem .55rem calc(.8rem + env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     border: 2px solid rgba(232,189,84,.72);
@@ -277,10 +277,11 @@
   .overlay p,
   .overlay ul,
   .overlay ol {
-    max-width: min(27rem, 95%);
-    margin: 0 auto;
-    line-height: 1.22;
-    font-size: clamp(.8rem, 3vw, .92rem);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    line-height: 1.2;
+    font-size: clamp(.76rem, 2.75vw, .92rem);
   }
   
   .overlay[hidden] { display: none; }
@@ -288,7 +289,7 @@
   .overlay h2 {
     margin: 0;
     color: #f5d77f;
-    font-size: clamp(1.55rem, 6.8vw, 2.25rem);
+    font-size: clamp(1.5rem, 6.5vw, 2.2rem);
     text-shadow: 0 2px 10px rgba(232,189,84,.22);
   }
   
